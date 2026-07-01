@@ -1,0 +1,87 @@
+<main class="layout">
+  <aside class="sidebar">
+    <header class="brand">
+      <p class="eyebrow">Human-ization</p>
+      <h1>Markdown Viewer</h1>
+      <p>Documentation browser for the Spanish and English project specs.</p>
+    </header>
+
+    <section class="controls" aria-label="Document controls">
+      <label>
+        Language
+        <select [value]="language()" (change)="setLanguage($any($event.target).value)">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+
+      <label>
+        Search
+        <input
+          type="search"
+          placeholder="Filter documents..."
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
+      </label>
+    </section>
+
+    <nav class="doc-tree" aria-label="Documentation files">
+      @for (row of treeRows(); track row.path) {
+        @if (row.type === 'folder') {
+          <div class="tree-row tree-folder" [style.padding-left.rem]="0.65 + row.depth * 1.05">
+            <span class="tree-icon" aria-hidden="true">▾</span>
+            <span>{{ row.name }}</span>
+          </div>
+        } @else if (row.document; as doc) {
+          <button
+            type="button"
+            class="tree-row tree-file"
+            [class.active]="activeDocument()?.path === doc.path"
+            [style.padding-left.rem]="0.65 + row.depth * 1.05"
+            (click)="openDocument(doc)"
+          >
+            <span class="tree-icon" aria-hidden="true">•</span>
+            <span class="tree-text">
+              <span>{{ row.name }}</span>
+              <small>{{ doc.title }}</small>
+            </span>
+          </button>
+        }
+      } @empty {
+        <p class="empty">No documents found.</p>
+      }
+    </nav>
+  </aside>
+
+  <section class="content">
+    @if (activeDocument(); as doc) {
+      <header class="document-header">
+        <div>
+          <p class="eyebrow">{{ doc.language === 'es' ? 'Español' : 'English' }} · {{ doc.kind }}</p>
+          <h2>{{ doc.title }}</h2>
+          <p>{{ doc.sourcePath }}</p>
+        </div>
+        <a [href]="doc.path" target="_blank" rel="noopener">Open raw</a>
+      </header>
+
+      @if (loading()) {
+        <p class="status">Loading document...</p>
+      } @else if (error()) {
+        <p class="status error">{{ error() }}</p>
+      } @else {
+        @if (doc.kind === 'diagram') {
+          <pre class="markdown-body diagram"><code>{{ rawContent() }}</code></pre>
+        } @else {
+          <article class="markdown-body" [innerHTML]="renderedHtml()"></article>
+        }
+      }
+    } @else {
+      <div class="welcome">
+        <p class="eyebrow">Ready</p>
+        <h2>Select a document</h2>
+        <p>Choose Spanish or English from the sidebar and open any Markdown spec.</p>
+      </div>
+    }
+  </section>
+</main>

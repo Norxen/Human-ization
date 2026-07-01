@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.angular/
+.cache/
+
+viewer/node_modules/
+viewer/dist/
+viewer/.angular/
+viewer/public/docs/
+viewer/public/docs-index.json
+
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,126 @@
+@startuml
+title Complete object, backpack, and drop flow - Human-ization
+
+skinparam activity {
+  BackgroundColor #F8F8F8
+  BorderColor #333333
+  ArrowColor #333333
+}
+
+start
+
+:Object appears or player interacts with an object;
+
+if (Key / mission / story object?) then (Yes)
+  :Send to mission inventory;
+  :Does not use backpack;
+  :Cannot be dropped;
+  :Cannot be manually destroyed;
+  :Controlled by mission system;
+  stop
+else (No)
+endif
+
+if (Player tries to pick it up?) then (Yes)
+else (No)
+  :Object remains on floor or in container;
+  stop
+endif
+
+if (Normal currency?) then (Yes)
+  :Add to carried resources;
+  :Does not use backpack slot;
+  :Remains at risk during run;
+  stop
+else (No)
+endif
+
+if (Stackable object?) then (Yes)
+  if (Fits fully or partially in existing stack?) then (Yes)
+    :Add what fits to existing stack;
+    if (Any amount left?) then (Yes)
+      :Remainder continues as pending object;
+    else (No)
+      stop
+    endif
+  else (No)
+  endif
+else (No)
+endif
+
+if (Free backpack slot?) then (Yes)
+  :Create new stack or object in backpack;
+  stop
+else (No)
+  :Show "Backpack full";
+endif
+
+:Player decides how to free space;
+
+if (Equip an item?) then (Yes)
+  :Equipped item stops using backpack;
+elseif (Consume an item?) then (Yes)
+  :Reduce stack or remove consumed item;
+elseif (Drop an item?) then (Yes)
+  :Send item to drop flow;
+elseif (Destroy / abandon an item?) then (Yes)
+  :Delete item permanently;
+else (Cancel)
+  :Loot remains on floor or in container;
+  stop
+endif
+
+if (Free slot or compatible stack after action?) then (Yes)
+  :Pick up pending object;
+  stop
+else (No)
+  :Keep loot on floor or in container;
+  stop
+endif
+
+partition "Drop object flow" {
+  :Player requests dropping object;
+
+  if (Key / mission / story object?) then (Yes)
+    :Not allowed;
+  else (No)
+    if (Normal currency?) then (Yes)
+      :Cannot be manually dropped;
+    else (No)
+      :Create drop in active level;
+      :Add drop to end of level FIFO queue;
+
+      if (Dropped slots in level > 100?) then (Yes)
+        :Automatically delete oldest drop;
+        :Keep maximum of 100 dropped slots;
+      else (No)
+      endif
+    endif
+  endif
+}
+
+partition "Level change / finalization" {
+  if (Player advances level?) then (Yes)
+    :Delete uncollected loot;
+    :Delete unrecovered dropped items;
+  else (No)
+  endif
+
+  if (Player uses Save and exit?) then (Yes)
+    :Save backpack;
+    :Save carried resources;
+    :Save active-level drops;
+    :Save relevant pending containers/loot;
+  else (No)
+  endif
+
+  if (Player dies or abandons?) then (Yes)
+    :Apply loss/retention rules;
+    :Delete unrecovered drops;
+  else (No)
+  endif
+}
+
+stop
+
+@enduml

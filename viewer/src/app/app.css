@@ -1,0 +1,280 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  color: #e8e3d4;
+  background:
+    radial-gradient(circle at top left, rgba(159, 104, 56, 0.22), transparent 32rem),
+    linear-gradient(135deg, #14120e 0%, #1f1a14 48%, #0d0c0a 100%);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(232, 227, 212, 0.12);
+  background: rgba(13, 12, 10, 0.74);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.brand,
+.controls {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(232, 227, 212, 0.1);
+}
+
+.eyebrow {
+  margin: 0 0 0.45rem;
+  color: #c89b5f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: #fff7e6;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.brand p:last-child,
+.document-header p,
+.welcome p,
+.status {
+  color: #b8ae9a;
+}
+
+.controls {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  color: #d8cbb4;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+select,
+input {
+  width: 100%;
+  border: 1px solid rgba(232, 227, 212, 0.18);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff7e6;
+  padding: 0.75rem 0.85rem;
+}
+
+input::placeholder {
+  color: #877d6e;
+}
+
+.doc-tree {
+  display: grid;
+  align-content: start;
+  gap: 0.18rem;
+  overflow: auto;
+  padding: 0.75rem;
+}
+
+.tree-row {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: #e8e3d4;
+  display: flex;
+  gap: 0.55rem;
+  min-height: 2.45rem;
+  padding-bottom: 0.45rem;
+  padding-right: 0.65rem;
+  padding-top: 0.45rem;
+  text-align: left;
+  width: 100%;
+}
+
+.tree-folder {
+  color: #f1c27d;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.tree-file {
+  cursor: pointer;
+  font: inherit;
+}
+
+.tree-file:hover,
+.tree-file.active {
+  border-color: rgba(200, 155, 95, 0.35);
+  background: rgba(200, 155, 95, 0.12);
+}
+
+.tree-icon {
+  color: #c89b5f;
+  flex: 0 0 auto;
+  width: 1rem;
+}
+
+.tree-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.tree-text > span {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-text small,
+.empty {
+  color: #9a907f;
+}
+
+.content {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  overflow: auto;
+}
+
+.document-header {
+  align-items: start;
+  border-bottom: 1px solid rgba(232, 227, 212, 0.12);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+}
+
+.document-header a {
+  border: 1px solid rgba(200, 155, 95, 0.35);
+  border-radius: 999px;
+  color: #f1c27d;
+  flex: 0 0 auto;
+  padding: 0.65rem 0.9rem;
+  text-decoration: none;
+}
+
+.welcome,
+.markdown-body,
+.status {
+  max-width: 66rem;
+}
+
+.welcome {
+  border: 1px solid rgba(232, 227, 212, 0.12);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 2rem;
+}
+
+.status.error {
+  color: #ff9c86;
+}
+
+.markdown-body {
+  color: #e8e3d4;
+  line-height: 1.72;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  color: #fff7e6;
+  margin: 1.65em 0 0.5em;
+}
+
+.markdown-body h1 {
+  font-size: 2.3rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.7rem;
+}
+
+.markdown-body a {
+  color: #f1c27d;
+}
+
+.markdown-body code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.35rem;
+  color: #ffe2ac;
+  padding: 0.08rem 0.28rem;
+}
+
+.markdown-body pre {
+  background: #0b0a08;
+  border: 1px solid rgba(232, 227, 212, 0.12);
+  border-radius: 1rem;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  display: block;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid rgba(232, 227, 212, 0.15);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-body th {
+  background: rgba(200, 155, 95, 0.12);
+  color: #fff7e6;
+}
+
+.diagram {
+  white-space: pre;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+    max-height: 52dvh;
+  }
+
+  .document-header {
+    display: grid;
+  }
+}

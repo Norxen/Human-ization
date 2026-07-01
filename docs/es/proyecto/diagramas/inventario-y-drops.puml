@@ -1,0 +1,126 @@
+@startuml
+title Flujo completo de objetos, mochila y drops - Human-ization
+
+skinparam activity {
+  BackgroundColor #F8F8F8
+  BorderColor #333333
+  ArrowColor #333333
+}
+
+start
+
+:Objeto aparece o el jugador interactúa con un objeto;
+
+if (¿Es objeto clave / misión / trama?) then (Sí)
+  :Enviar a inventario de misión;
+  :No ocupa mochila;
+  :No puede soltarse;
+  :No puede destruirse manualmente;
+  :Lo controla el sistema de misión;
+  stop
+else (No)
+endif
+
+if (¿Jugador intenta recogerlo?) then (Sí)
+else (No)
+  :Objeto permanece en suelo o contenedor;
+  stop
+endif
+
+if (¿Es moneda normal?) then (Sí)
+  :Añadir a recursos transportados;
+  :No ocupa slot de mochila;
+  :Sigue en riesgo durante la run;
+  stop
+else (No)
+endif
+
+if (¿Objeto apilable?) then (Sí)
+  if (¿Cabe total o parcialmente en una pila existente?) then (Sí)
+    :Añadir lo que quepa a pila existente;
+    if (¿Queda cantidad sobrante?) then (Sí)
+      :El sobrante continúa como objeto pendiente;
+    else (No)
+      stop
+    endif
+  else (No)
+  endif
+else (No)
+endif
+
+if (¿Hay slot libre en mochila?) then (Sí)
+  :Crear nueva pila u objeto en mochila;
+  stop
+else (No)
+  :Mostrar "Mochila llena";
+endif
+
+:Jugador decide cómo liberar espacio;
+
+if (¿Equipa un objeto?) then (Sí)
+  :Objeto equipado deja de ocupar mochila;
+elseif (¿Consume un objeto?) then (Sí)
+  :Reducir pila o eliminar objeto consumido;
+elseif (¿Suelta un objeto?) then (Sí)
+  :Enviar objeto al flujo de soltar;
+elseif (¿Destruye / abandona un objeto?) then (Sí)
+  :Eliminar objeto definitivamente;
+else (Cancela)
+  :Loot queda en suelo o contenedor;
+  stop
+endif
+
+if (¿Hay slot libre o pila compatible tras la acción?) then (Sí)
+  :Recoger objeto pendiente;
+  stop
+else (No)
+  :Mantener loot en suelo o contenedor;
+  stop
+endif
+
+partition "Flujo de soltar objetos" {
+  :Jugador solicita soltar objeto;
+
+  if (¿Es objeto clave / misión / trama?) then (Sí)
+    :No permitido;
+  else (No)
+    if (¿Es moneda normal?) then (Sí)
+      :No se suelta manualmente;
+    else (No)
+      :Crear drop en nivel activo;
+      :Añadir drop al final de la cola FIFO del nivel;
+
+      if (¿Slots soltados del nivel > 100?) then (Sí)
+        :Eliminar automáticamente el drop más antiguo;
+        :Mantener máximo de 100 slots soltados;
+      else (No)
+      endif
+    endif
+  endif
+}
+
+partition "Cambio de nivel / finalización" {
+  if (¿Jugador avanza de nivel?) then (Sí)
+    :Eliminar loot no recogido;
+    :Eliminar drops soltados no recuperados;
+  else (No)
+  endif
+
+  if (¿Jugador usa Guardar y salir?) then (Sí)
+    :Guardar mochila;
+    :Guardar recursos transportados;
+    :Guardar drops del nivel activo;
+    :Guardar contenedores/loot pendiente relevante;
+  else (No)
+  endif
+
+  if (¿Jugador muere o abandona?) then (Sí)
+    :Aplicar reglas de pérdida/retención;
+    :Eliminar drops no recuperados;
+  else (No)
+  endif
+}
+
+stop
+
+@enduml
